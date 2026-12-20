@@ -46,7 +46,8 @@ public:
    * \note
    * If max_* values are NAN, the respective limit is deactivated
    * If min_* values are NAN (unspecified), defaults to -max
-   * If min_first_derivative_pos/max_first_derivative_neg values are NAN, symmetric limits are used
+   * If min_first_derivative_pos is NAN (unspecified), defaults to min_first_derivative_neg
+   * If max_first_derivative_neg is NAN (unspecified), defaults to -min_first_derivative_pos
    *
    * Disclaimer about the jerk limits:
    *    The jerk limit is only applied when accelerating or reverse_accelerating (i.e., "sign(jerk * accel) > 0").
@@ -119,7 +120,8 @@ public:
    * \note
    * If max_* values are NAN, the respective limit is deactivated
    * If min_* values are NAN  (unspecified), defaults to -max
-   * If min_first_derivative_pos/max_first_derivative_neg values are NAN, symmetric limits are used
+   * If min_first_derivative_pos is NAN (unspecified), defaults to min_first_derivative_neg
+   * If max_first_derivative_neg is NAN (unspecified), defaults to -min_first_derivative_pos
    */
   void set_params(
     T min_value = std::numeric_limits<T>::quiet_NaN(),
@@ -171,9 +173,10 @@ void RateLimiter<T>::set_params(
   T min_first_derivative_pos, T max_first_derivative_neg, T min_second_derivative,
   T max_second_derivative)
 {
-  auto tmp_has_value_limits = has_value_limits_;
-  auto tmp_has_first_derivative_limits = has_first_derivative_limits_;
-  auto tmp_has_second_derivative_limits = has_second_derivative_limits_;
+  // derived from the new limits only, so a limit removed earlier can be set again
+  bool tmp_has_value_limits = true;
+  bool tmp_has_first_derivative_limits = true;
+  bool tmp_has_second_derivative_limits = true;
 
   if (std::isnan(max_value))
   {
@@ -202,13 +205,13 @@ void RateLimiter<T>::set_params(
   }
   if (tmp_has_first_derivative_limits)
   {
-    if (std::isnan(max_first_derivative_neg))
-    {
-      max_first_derivative_neg = max_first_derivative_pos;
-    }
     if (std::isnan(min_first_derivative_pos))
     {
       min_first_derivative_pos = min_first_derivative_neg;
+    }
+    if (std::isnan(max_first_derivative_neg))
+    {
+      max_first_derivative_neg = -min_first_derivative_pos;
     }
     if (tmp_has_first_derivative_limits && min_first_derivative_pos > max_first_derivative_neg)
     {
