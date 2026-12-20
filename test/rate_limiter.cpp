@@ -108,6 +108,49 @@ TEST(RateLimiterTest, testNoLimits)
   EXPECT_DOUBLE_EQ(limiting_factor, 1.0);
 }
 
+TEST(RateLimiterTest, testSetParamsEnablesLimits)
+{
+  const double nan = std::numeric_limits<double>::quiet_NaN();
+
+  // value limits set after construction without limits
+  {
+    control_toolbox::RateLimiter<double> limiter;
+    limiter.set_params(-0.5, 1.0);
+    double v = 10.0;
+    limiter.limit(v, 0.0, 0.0, 0.5);
+    EXPECT_DOUBLE_EQ(v, 1.0);
+  }
+  // first derivative limits set after construction without limits
+  {
+    control_toolbox::RateLimiter<double> limiter;
+    limiter.set_params(nan, nan, -0.5, 1.0);
+    double v = 10.0;
+    limiter.limit(v, 0.0, 0.0, 0.5);
+    // 1.0 m.s-2 * 0.5 s
+    EXPECT_DOUBLE_EQ(v, 0.5);
+  }
+  // second derivative limits set after construction without limits
+  {
+    control_toolbox::RateLimiter<double> limiter;
+    limiter.set_params(nan, nan, nan, nan, nan, nan, -1.0, 1.0);
+    double v = 10.0;
+    limiter.limit(v, 0.0, 0.0, 0.5);
+    // 1.0 m.s-3 * 0.5 s * 0.5 s
+    EXPECT_DOUBLE_EQ(v, 0.25);
+  }
+  // limits removed, then set again
+  {
+    control_toolbox::RateLimiter<double> limiter(-0.5, 1.0);
+    limiter.set_params();
+    double v = 10.0;
+    limiter.limit(v, 0.0, 0.0, 0.5);
+    EXPECT_DOUBLE_EQ(v, 10.0);
+    limiter.set_params(-0.5, 2.0);
+    limiter.limit(v, 0.0, 0.0, 0.5);
+    EXPECT_DOUBLE_EQ(v, 2.0);
+  }
+}
+
 TEST(RateLimiterTest, testValueLimits)
 {
   control_toolbox::RateLimiter limiter(
@@ -287,6 +330,53 @@ TEST(RateLimiterTest, testFirstDerivativeLimitsAsymmetric)
     // check if the robot speed is now -0.25 m.s-1, which is -5 - 0.5m.s-2 * 0.5s
     EXPECT_DOUBLE_EQ(v, -5.25);
     EXPECT_DOUBLE_EQ(limiting_factor, 5.25 / 10.0);
+  }
+}
+
+TEST(RateLimiterTest, testFirstDerivativeLimitsAsymmetricDefaults)
+{
+  {
+    // max_first_derivative_neg is not set: it has to default to -min_first_derivative_pos,
+    // i.e., decelerating in reverse direction uses the same limit as decelerating forward
+    control_toolbox::RateLimiter limiter(
+      -1.0, 1.0, -0.5, 1.0, -2.0, std::numeric_limits<double>::quiet_NaN(),
+      std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::quiet_NaN());
+
+    double v = 10.0;
+    double v0 = -5.0;
+    double limiting_factor = limiter.limit_first_derivative(v, v0, 0.5);
+    // check if the robot speed is now -4.0 m.s-1, which is -5.0 + 2.0m.s-2 * 0.5s
+    EXPECT_DOUBLE_EQ(v, -4.0);
+    EXPECT_DOUBLE_EQ(limiting_factor, -4.0 / 10.0);
+
+    v = -10.0;
+    v0 = 5.0;
+    limiting_factor = limiter.limit_first_derivative(v, v0, 0.5);
+    // check if the robot speed is now 4.0 m.s-1, which is 5.0 - 2.0m.s-2 * 0.5s
+    EXPECT_DOUBLE_EQ(v, 4.0);
+    EXPECT_DOUBLE_EQ(limiting_factor, -4.0 / 10.0);
+  }
+
+  {
+    // neither min_first_derivative_pos nor max_first_derivative_neg is set: symmetric limits
+    control_toolbox::RateLimiter limiter(
+      -1.0, 1.0, std::numeric_limits<double>::quiet_NaN(), 1.0,
+      std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::quiet_NaN(),
+      std::numeric_limits<double>::quiet_NaN(), std::numeric_limits<double>::quiet_NaN());
+
+    double v = 10.0;
+    double v0 = -5.0;
+    double limiting_factor = limiter.limit_first_derivative(v, v0, 0.5);
+    // check if the robot speed is now -4.5 m.s-1, which is -5.0 + 1.0m.s-2 * 0.5s
+    EXPECT_DOUBLE_EQ(v, -4.5);
+    EXPECT_DOUBLE_EQ(limiting_factor, -4.5 / 10.0);
+
+    v = -10.0;
+    v0 = 5.0;
+    limiting_factor = limiter.limit_first_derivative(v, v0, 0.5);
+    // check if the robot speed is now 4.5 m.s-1, which is 5.0 - 1.0m.s-2 * 0.5s
+    EXPECT_DOUBLE_EQ(v, 4.5);
+    EXPECT_DOUBLE_EQ(limiting_factor, -4.5 / 10.0);
   }
 }
 
