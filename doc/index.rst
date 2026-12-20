@@ -1,11 +1,12 @@
-:github_url: https://github.com/ros-controls/control_toolbox/blob/{REPOS_FILE_BRANCH}/control_toolbox/doc/index.rst
+Welcome to the documentation for control_toolbox
+================================================
 
-control_toolbox
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 This package contains several C++ classes and filter plugins useful in writing controllers.
 
-.. include:: ../control_toolbox/doc/control_toolbox.md
+For more information of the ros2_control framework see `control.ros.org <https://control.ros.org/>`__.
+
+.. include:: control_toolbox.md
    :parser: myst_parser.sphinx_
 
-.. include:: ../control_toolbox/doc/control_filters.md
+.. include:: control_filters.md
    :parser: myst_parser.sphinx_
