@@ -1,3 +1,26 @@
+## control_toolbox (jazzy) - 4.12.0-1
+
+The packages in the `control_toolbox` repository were released into the `jazzy` distro by running `/usr/bin/bloom-release -r jazzy control_toolbox -y` on `Mon, 21 Dec 2026 06:40:31 -0000`
+
+The `control_toolbox` package was released.
+
+Version of package(s) in repository `control_toolbox`:
+
+- upstream repository: https://github.com/ros-controls/control_toolbox.git
+- release repository: https://github.com/ros2-gbp/control_toolbox-release.git
+- rosdistro version: `4.11.1-1`
+- old version: `4.11.1-1`
+- new version: `4.12.0-1`
+
+Versions of tools used:
+
+- bloom version: `0.14.4`
+- catkin_pkg version: `1.1.1`
+- rosdep version: `0.27.0`
+- rosdistro version: `1.1.0`
+- vcstools version: `0.1.42`
+
+
 ## control_toolbox (lyrical) - 6.6.0-1
 
 The packages in the `control_toolbox` repository were released into the `lyrical` distro by running `/usr/bin/bloom-release -r lyrical control_toolbox -y` on `Sun, 20 Dec 2026 21:47:31 -0000`
