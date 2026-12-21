@@ -2,153 +2,111 @@
 Changelog for package control_toolbox
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-6.6.0 (2026-12-20)
-------------------
-* Let RateLimiter::set_params enable a limit that was unset (`#701 <https://github.com/ros-controls/control_toolbox/issues/701>`_)
-* Fix RateLimiter default for max_first_derivative_neg (`#671 <https://github.com/ros-controls/control_toolbox/issues/671>`_)
-* Reject invalid parameters in SineSweep::init (`#718 <https://github.com/ros-controls/control_toolbox/issues/718>`_)
-* Reject non-finite time steps before updating PID state (`#722 <https://github.com/ros-controls/control_toolbox/issues/722>`_)
-* Move user docs into the package doc folder (`#723 <https://github.com/ros-controls/control_toolbox/issues/723>`_)
-* Keep the last finite input in LowPassFilter (`#719 <https://github.com/ros-controls/control_toolbox/issues/719>`_)
-* Initialize the wrench filter state with NaN explicitly (`#693 <https://github.com/ros-controls/control_toolbox/issues/693>`_)
-* Refactor PidRos to use updated RTpublisher API (`#673 <https://github.com/ros-controls/control_toolbox/issues/673>`_)
-* Contributors: Armaandeep Singh, Christoph Fröhlich, Drag0nM, KR Ravindra, Rahul Seervi
+4.12.0 (2026-12-21)
+-------------------
+* Let RateLimiter::set_params enable a limit that was unset (`#701 <https://github.com/ros-controls/control_toolbox/issues/701>`_) (`#730 <https://github.com/ros-controls/control_toolbox/issues/730>`_)
+* Fix RateLimiter default for max_first_derivative_neg (`#671 <https://github.com/ros-controls/control_toolbox/issues/671>`_) (`#729 <https://github.com/ros-controls/control_toolbox/issues/729>`_)
+* Reject invalid parameters in SineSweep::init (backport `#718 <https://github.com/ros-controls/control_toolbox/issues/718>`_) (`#728 <https://github.com/ros-controls/control_toolbox/issues/728>`_)
+* Reject non-finite time steps before updating PID state (backport `#722 <https://github.com/ros-controls/control_toolbox/issues/722>`_) (`#726 <https://github.com/ros-controls/control_toolbox/issues/726>`_)
+* Move user docs into the package doc folder (`#723 <https://github.com/ros-controls/control_toolbox/issues/723>`_) (`#724 <https://github.com/ros-controls/control_toolbox/issues/724>`_)
+* Contributors: mergify[bot]
 
-6.5.0 (2026-11-01)
-------------------
-* Add configure() overload to set the initial LPF state (`#657 <https://github.com/ros-controls/control_toolbox/issues/657>`_)
-* Add <fmt/format.h> for fmt 11+ compatibility (`#658 <https://github.com/ros-controls/control_toolbox/issues/658>`_)
-* Contributors: David Moli, Dhruv Patel
+4.11.1 (2026-08-12)
+-------------------
+* Fix race condition with tf buffer (`#654 <https://github.com/ros-controls/control_toolbox/issues/654>`_) (`#655 <https://github.com/ros-controls/control_toolbox/issues/655>`_)
+* Fix testcase for invalid value at node initialization (`#615 <https://github.com/ros-controls/control_toolbox/issues/615>`_) (`#631 <https://github.com/ros-controls/control_toolbox/issues/631>`_)
+* Define _USE_MATH_DEFINES for each target that links control_toolbox on WIN32 (`#616 <https://github.com/ros-controls/control_toolbox/issues/616>`_) (`#618 <https://github.com/ros-controls/control_toolbox/issues/618>`_)
+* Contributors: mergify[bot]
 
-6.4.0 (2026-08-12)
-------------------
-* Fix race condition with tf buffer (`#654 <https://github.com/ros-controls/control_toolbox/issues/654>`_)
-* Fix testcase for invalid value at node initialization (`#615 <https://github.com/ros-controls/control_toolbox/issues/615>`_)
-* Define _USE_MATH_DEFINES for each target that links control_toolbox on WIN32 (`#616 <https://github.com/ros-controls/control_toolbox/issues/616>`_)
-* Bump C++ version to C++20 (`#599 <https://github.com/ros-controls/control_toolbox/issues/599>`_)
-* Contributors: Christoph Fröhlich, Silvio Traversaro
+4.11.0 (2026-04-17)
+-------------------
+* RateLimiter: Don't update parameters before input checks (backport `#554 <https://github.com/ros-controls/control_toolbox/issues/554>`_) (`#593 <https://github.com/ros-controls/control_toolbox/issues/593>`_)
+* Contributors: mergify[bot]
 
-6.3.0 (2026-04-17)
-------------------
-* RateLimiter: Don't update parameters before input checks `#437 <https://github.com/ros-controls/control_toolbox/issues/437>`_ (`#554 <https://github.com/ros-controls/control_toolbox/issues/554>`_)
-* Contributors: JiaHui Huang
+4.10.0 (2026-04-02)
+-------------------
+* Add string() methods to get the printable information (backport `#547 <https://github.com/ros-controls/control_toolbox/issues/547>`_) (`#583 <https://github.com/ros-controls/control_toolbox/issues/583>`_)
+* Use tl_expected from libexpected-dev instead (backport `#572 <https://github.com/ros-controls/control_toolbox/issues/572>`_) (`#581 <https://github.com/ros-controls/control_toolbox/issues/581>`_)
+* Contributors: mergify[bot]
 
-6.2.0 (2026-04-02)
+4.9.0 (2025-10-16)
 ------------------
-* Add string() methods to get the printable information (`#547 <https://github.com/ros-controls/control_toolbox/issues/547>`_)
-* Use tl_expected from libexpected-dev instead (`#572 <https://github.com/ros-controls/control_toolbox/issues/572>`_)
-* Fix BSD license text (`#563 <https://github.com/ros-controls/control_toolbox/issues/563>`_)
-* Contributors: Christoph Fröhlich, Sai Kishor Kothakota
+* Add test for trc if i-gain is zero (`#526 <https://github.com/ros-controls/control_toolbox/issues/526>`_) (`#528 <https://github.com/ros-controls/control_toolbox/issues/528>`_)
+* Fix calculation of tracking time constant (`#511 <https://github.com/ros-controls/control_toolbox/issues/511>`_) (`#524 <https://github.com/ros-controls/control_toolbox/issues/524>`_)
+* Improve PID parameter validation (`#510 <https://github.com/ros-controls/control_toolbox/issues/510>`_) (`#515 <https://github.com/ros-controls/control_toolbox/issues/515>`_)
+* [PidROS] Change args to const reference (`#513 <https://github.com/ros-controls/control_toolbox/issues/513>`_) (`#514 <https://github.com/ros-controls/control_toolbox/issues/514>`_)
+* Remove deprecation of i_min/i_max  PID parameters (`#507 <https://github.com/ros-controls/control_toolbox/issues/507>`_)
+* Fix -Wunused-result of rcutils_logging (`#506 <https://github.com/ros-controls/control_toolbox/issues/506>`_) (`#508 <https://github.com/ros-controls/control_toolbox/issues/508>`_)
+* Contributors: Christoph Fröhlich, mergify[bot]
 
-6.1.0 (2025-12-01)
+4.8.1 (2025-10-05)
 ------------------
-* Exponantial filter refactoring (`#493 <https://github.com/ros-controls/control_toolbox/issues/493>`_)
-* Replace deprecated rclcpp::spin_some() (`#541 <https://github.com/ros-controls/control_toolbox/issues/541>`_)
-* No need for the specialization of update() (`#509 <https://github.com/ros-controls/control_toolbox/issues/509>`_)
-* Contributors: Abdullah, Christoph Fröhlich, silanus
+* Fix ambiguous constructor overload (`#499 <https://github.com/ros-controls/control_toolbox/issues/499>`_) (`#500 <https://github.com/ros-controls/control_toolbox/issues/500>`_)
+* Contributors: mergify[bot]
 
-6.0.0 (2025-10-16)
+4.8.0 (2025-10-02)
 ------------------
+* Increase PID ROS wrapper test coverage  (`#484 <https://github.com/ros-controls/control_toolbox/issues/484>`_) (`#492 <https://github.com/ros-controls/control_toolbox/issues/492>`_)
+* Silence deprecation warnings (`#489 <https://github.com/ros-controls/control_toolbox/issues/489>`_)
+* Fix -Wuninitialized-const-reference (`#485 <https://github.com/ros-controls/control_toolbox/issues/485>`_) (`#487 <https://github.com/ros-controls/control_toolbox/issues/487>`_)
+* Contributors: Christoph Fröhlich, mergify[bot]
 
-5.9.0 (2025-10-16)
+4.7.1 (2025-09-22)
 ------------------
-* Add test for trc if i-gain is zero (`#526 <https://github.com/ros-controls/control_toolbox/issues/526>`_)
-* Fix calculation of tracking time constant (`#511 <https://github.com/ros-controls/control_toolbox/issues/511>`_)
-* Remove duplicate storage of limits (`#512 <https://github.com/ros-controls/control_toolbox/issues/512>`_)
-* Improve PID parameter validation (`#510 <https://github.com/ros-controls/control_toolbox/issues/510>`_)
-* [PidROS] Change args to const reference (`#513 <https://github.com/ros-controls/control_toolbox/issues/513>`_)
-* Fix -Wunused-result (`#506 <https://github.com/ros-controls/control_toolbox/issues/506>`_)
-* Contributors: Christoph Fröhlich, Sai Kishor Kothakota, bijoua29
+* Add backward_ros dependency (`#475 <https://github.com/ros-controls/control_toolbox/issues/475>`_) (`#476 <https://github.com/ros-controls/control_toolbox/issues/476>`_)
+* Contributors: mergify[bot]
 
-5.8.1 (2025-10-05)
+4.7.0 (2025-08-13)
 ------------------
-* Fix ambiguous constructor overload (`#499 <https://github.com/ros-controls/control_toolbox/issues/499>`_)
+* Declare missing parameters for PID (`#443 <https://github.com/ros-controls/control_toolbox/issues/443>`_) (`#445 <https://github.com/ros-controls/control_toolbox/issues/445>`_)
+* Use the FilterTest fixture instead (`#439 <https://github.com/ros-controls/control_toolbox/issues/439>`_) (`#446 <https://github.com/ros-controls/control_toolbox/issues/446>`_)
+* Add missing public dependency on fmt library (`#435 <https://github.com/ros-controls/control_toolbox/issues/435>`_)
+* Contributors: Silvio Traversaro, Christoph Fröhlich
+
+4.6.0 (2025-07-22)
+------------------
+* Deprecate `prefix_is_for_params` of PidROS (backport `#431 <https://github.com/ros-controls/control_toolbox/issues/431>`_) (`#434 <https://github.com/ros-controls/control_toolbox/issues/434>`_)
+* Fix integral action for `AntiWindupStrategy::NONE` (`#432 <https://github.com/ros-controls/control_toolbox/issues/432>`_) (`#433 <https://github.com/ros-controls/control_toolbox/issues/433>`_)
+* Update description of limit() function in rate_limiter (`#425 <https://github.com/ros-controls/control_toolbox/issues/425>`_) (`#429 <https://github.com/ros-controls/control_toolbox/issues/429>`_)
+* Update documentation of PID class (backport `#388 <https://github.com/ros-controls/control_toolbox/issues/388>`_) (`#423 <https://github.com/ros-controls/control_toolbox/issues/423>`_)
 * Contributors: Christoph Fröhlich
 
-5.8.0 (2025-10-02)
+4.5.0 (2025-06-18)
 ------------------
-* Cleanup `prefix_is_for_params` (`#494 <https://github.com/ros-controls/control_toolbox/issues/494>`_)
-* Increase PID ROS wrapper test coverage  (`#484 <https://github.com/ros-controls/control_toolbox/issues/484>`_)
-* Fix -Wuninitialized-const-reference (`#485 <https://github.com/ros-controls/control_toolbox/issues/485>`_)
-* Contributors: Abdullah, Christoph Fröhlich
-
-5.7.0 (2025-09-22)
-------------------
-* Add backward_ros dependency (`#475 <https://github.com/ros-controls/control_toolbox/issues/475>`_)
-* Remove legacy and deprecated PID parameters (`#436 <https://github.com/ros-controls/control_toolbox/issues/436>`_)
-* Fix rst errors (`#447 <https://github.com/ros-controls/control_toolbox/issues/447>`_)
-* Use the FilterTest fixture instead (`#439 <https://github.com/ros-controls/control_toolbox/issues/439>`_)
-* Fix deprecated TF headers (`#444 <https://github.com/ros-controls/control_toolbox/issues/444>`_)
-* Declare missing parameters for PID (`#443 <https://github.com/ros-controls/control_toolbox/issues/443>`_)
-* Contributors: Christoph Fröhlich, Victor Coutinho Vieira Santos
-
-5.6.0 (2025-07-22)
-------------------
-* Deprecate `prefix_is_for_params` of PidROS (`#431 <https://github.com/ros-controls/control_toolbox/issues/431>`_)
-* Fix integral action for `AntiWindupStrategy::NONE` (`#432 <https://github.com/ros-controls/control_toolbox/issues/432>`_)
-* Update description of limit() function in rate_limiter (`#425 <https://github.com/ros-controls/control_toolbox/issues/425>`_)
-* Update documentation of PID class (`#388 <https://github.com/ros-controls/control_toolbox/issues/388>`_)
-* Contributors: Aarav Gupta, Christoph Fröhlich, Victor Coutinho Vieira Santos
-
-5.5.0 (2025-06-18)
-------------------
-* Use RealtimeThreadSafeBox for PID class (`#387 <https://github.com/ros-controls/control_toolbox/issues/387>`_)
-* Redefine the antiwindup strategy and their parameter interfacing (`#400 <https://github.com/ros-controls/control_toolbox/issues/400>`_)
-* Skip callback if saturation parameter is not declared (`#397 <https://github.com/ros-controls/control_toolbox/issues/397>`_)
-* Use new RT publisher API in PID class (`#394 <https://github.com/ros-controls/control_toolbox/issues/394>`_)
-* [PID] Cleanup saturation parameter in the methods and constructors (`#390 <https://github.com/ros-controls/control_toolbox/issues/390>`_)
-* Don't validate data_out if it is empty (`#391 <https://github.com/ros-controls/control_toolbox/issues/391>`_)
-* Update anti-windup techniques (`#298 <https://github.com/ros-controls/control_toolbox/issues/298>`_)
+* Use RealtimeThreadSafeBox for PID class (backport `#387 <https://github.com/ros-controls/control_toolbox/issues/387>`_) (`#413 <https://github.com/ros-controls/control_toolbox/issues/413>`_)
+* Redefine the antiwindup strategy and their parameters interfacing (backport `#400 <https://github.com/ros-controls/control_toolbox/issues/400>`_) (`#410 <https://github.com/ros-controls/control_toolbox/issues/410>`_)
+* Don't return cmd if called with dt=0 or garbage (backport `#326 <https://github.com/ros-controls/control_toolbox/issues/326>`_) (`#412 <https://github.com/ros-controls/control_toolbox/issues/412>`_)
+* Use new RT publisher API in PID class (`#394 <https://github.com/ros-controls/control_toolbox/issues/394>`_) (`#407 <https://github.com/ros-controls/control_toolbox/issues/407>`_)
+* Skip callback if saturation parameter is not declared (`#397 <https://github.com/ros-controls/control_toolbox/issues/397>`_) (`#398 <https://github.com/ros-controls/control_toolbox/issues/398>`_)
+* [PID] Cleanup saturation parameter in the methods and constructors (`#390 <https://github.com/ros-controls/control_toolbox/issues/390>`_) (`#393 <https://github.com/ros-controls/control_toolbox/issues/393>`_)
+* Update anti-windup techniques (`#298 <https://github.com/ros-controls/control_toolbox/issues/298>`_) (`#386 <https://github.com/ros-controls/control_toolbox/issues/386>`_)
+* [Pid] Save `i_term` instead of error integral (backport `#294 <https://github.com/ros-controls/control_toolbox/issues/294>`_) (`#389 <https://github.com/ros-controls/control_toolbox/issues/389>`_)
 * Contributors: Christoph Fröhlich, Sai Kishor Kothakota, Victor Coutinho Vieira Santos
 
-5.4.0 (2025-05-23)
+4.4.0 (2025-05-23)
 ------------------
-* Update deprecated call to ament_target_dependencies (`#364 <https://github.com/ros-controls/control_toolbox/issues/364>`_)
-* Make member variables of LowPassFilter class generic (`#351 <https://github.com/ros-controls/control_toolbox/issues/351>`_)
-* Contributors: David V. Lu!!, Pedro de Azeredo
+* Update deprecated call to ament_target_dependencies (`#364 <https://github.com/ros-controls/control_toolbox/issues/364>`_) (`#373 <https://github.com/ros-controls/control_toolbox/issues/373>`_)
+* fix deprecated tf2 header (`#361 <https://github.com/ros-controls/control_toolbox/issues/361>`_) (`#363 <https://github.com/ros-controls/control_toolbox/issues/363>`_)
+* Update clang_format (backport `#347 <https://github.com/ros-controls/control_toolbox/issues/347>`_) (`#348 <https://github.com/ros-controls/control_toolbox/issues/348>`_)
+* Contributors: Christoph Fröhlich, mergify[bot],  David V. Lu!!
 
-5.3.2 (2025-05-05)
+4.3.0 (2025-04-24)
 ------------------
-* fix deprecated tf2 header (`#361 <https://github.com/ros-controls/control_toolbox/issues/361>`_)
-* Contributors: Bence Magyar
+* Add std::vector<double> option to the low pass filter (`#340 <https://github.com/ros-controls/control_toolbox/issues/340>`_) (`#344 <https://github.com/ros-controls/control_toolbox/issues/344>`_)
+* Contributors: mergify[bot]
 
-5.3.1 (2025-04-25)
+4.2.0 (2025-04-19)
 ------------------
-* Minor filter fixes + clang-format rules update (`#347 <https://github.com/ros-controls/control_toolbox/issues/347>`_)
-* Cleanup removed msg fields (`#346 <https://github.com/ros-controls/control_toolbox/issues/346>`_)
-* Contributors: Christoph Fröhlich, Sai Kishor Kothakota
+* Fix clang-format (backport `#327 <https://github.com/ros-controls/control_toolbox/issues/327>`_) (`#336 <https://github.com/ros-controls/control_toolbox/issues/336>`_)
+* Add gravity compensation filter (`#153 <https://github.com/ros-controls/control_toolbox/issues/153>`_) (`#334 <https://github.com/ros-controls/control_toolbox/issues/334>`_)
+* Contributors: Christoph Fröhlich, Daniel Zumkeller, Denis Štogl, GuiHome
 
-5.3.0 (2025-04-24)
+4.1.0 (2025-04-06)
 ------------------
-* Add std::vector<double> option to the low pass filter (`#340 <https://github.com/ros-controls/control_toolbox/issues/340>`_)
-* Contributors: Marq Rasmussen
-
-5.2.0 (2025-04-19)
-------------------
-* Fix clang-format (`#327 <https://github.com/ros-controls/control_toolbox/issues/327>`_)
-* Add gravity compensation filter (`#153 <https://github.com/ros-controls/control_toolbox/issues/153>`_)
-* Contributors: Christoph Fröhlich, GuiHome, Daniel Zumkeller, Denis Štogl
-
-5.1.0 (2025-04-06)
-------------------
-* Remove unused class variables (`#328 <https://github.com/ros-controls/control_toolbox/issues/328>`_)
-* Don't update internal states if called with dt=0 or garbage (`#326 <https://github.com/ros-controls/control_toolbox/issues/326>`_)
-* Move the package to a subfolder (`#318 <https://github.com/ros-controls/control_toolbox/issues/318>`_)
-* Contributors: Christoph Fröhlich
-
-5.0.0 (2025-03-13)
-------------------
-* Replaced gMock instead of gTest (`#300 <https://github.com/ros-controls/control_toolbox/issues/300>`_)
-* Update downstream repository branches for humble (`#312 <https://github.com/ros-controls/control_toolbox/issues/312>`_)
-* Update upstream/downstream repository branches (`#309 <https://github.com/ros-controls/control_toolbox/issues/309>`_)
-* Make downstream job a semi-binary build (`#301 <https://github.com/ros-controls/control_toolbox/issues/301>`_)
-* Cleanup duplicate entries in the msg definition (`#299 <https://github.com/ros-controls/control_toolbox/issues/299>`_)
-* [Pid] Save `i_term` instead of error integral (`#294 <https://github.com/ros-controls/control_toolbox/issues/294>`_)
-* Fix mergify config (`#296 <https://github.com/ros-controls/control_toolbox/issues/296>`_)
-* [Pid] Remove deprecated variables and methods (`#293 <https://github.com/ros-controls/control_toolbox/issues/293>`_)
-* Change workflows and readme for jazzy branch (`#292 <https://github.com/ros-controls/control_toolbox/issues/292>`_)
-* Bump version of pre-commit hooks (`#288 <https://github.com/ros-controls/control_toolbox/issues/288>`_)
-* Contributors: Aditya Pawar, Christoph Fröhlich, github-actions[bot]
+* Move the package to a subfolder (backport `#318 <https://github.com/ros-controls/control_toolbox/issues/318>`_) (`#329 <https://github.com/ros-controls/control_toolbox/issues/329>`_)
+* Use global cmake macros (backport `#316 <https://github.com/ros-controls/control_toolbox/issues/316>`_) (`#317 <https://github.com/ros-controls/control_toolbox/issues/317>`_)
+* Replaced gMock instead of gTest (backport `#300 <https://github.com/ros-controls/control_toolbox/issues/300>`_) (`#315 <https://github.com/ros-controls/control_toolbox/issues/315>`_)
+* Contributors: mergify[bot]
 
 4.0.1 (2025-02-13)
 ------------------

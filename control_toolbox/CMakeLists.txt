@@ -19,6 +19,7 @@ endif()
 
 set(THIS_PACKAGE_INCLUDE_DEPENDS
   control_msgs
+  fmt
   rclcpp
   rcl_interfaces
   rcutils
@@ -39,6 +40,7 @@ add_library(control_toolbox SHARED
   src/sine_sweep.cpp
   src/sinusoid.cpp
 )
+target_compile_features(control_toolbox PUBLIC cxx_std_17)
 target_include_directories(control_toolbox PUBLIC
   $<BUILD_INTERFACE:${PROJECT_SOURCE_DIR}/include>
   $<INSTALL_INTERFACE:include/control_toolbox>
@@ -93,6 +95,7 @@ generate_parameter_library(
 add_library(gravity_compensation SHARED
   src/control_filters/gravity_compensation.cpp
 )
+target_compile_features(gravity_compensation PUBLIC cxx_std_17)
 target_include_directories(gravity_compensation PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include/control_toolbox>
@@ -110,6 +113,7 @@ generate_parameter_library(
 add_library(low_pass_filter SHARED
   src/control_filters/low_pass_filter.cpp
 )
+target_compile_features(low_pass_filter PUBLIC cxx_std_17)
 target_include_directories(low_pass_filter PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${EIGEN3_INCLUDE_DIR}>
@@ -130,6 +134,7 @@ generate_parameter_library(
 add_library(rate_limiter SHARED
   src/control_filters/rate_limiter.cpp
 )
+target_compile_features(rate_limiter PUBLIC cxx_std_17)
 target_include_directories(rate_limiter PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<BUILD_INTERFACE:${EIGEN3_INCLUDE_DIR}>
@@ -149,6 +154,7 @@ generate_parameter_library(
 add_library(exponential_filter SHARED
   src/control_filters/exponential_filter.cpp
 )
+target_compile_features(exponential_filter PUBLIC cxx_std_17)
 target_include_directories(exponential_filter PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
     $<INSTALL_INTERFACE:include/control_toolbox>
@@ -176,9 +182,6 @@ if(BUILD_TESTING)
 
   ament_add_gmock(rate_limiter_tests test/rate_limiter.cpp)
   target_link_libraries(rate_limiter_tests control_toolbox)
-
-  ament_add_gmock(low_pass_filter_tests test/low_pass_filter_tests.cpp)
-  target_link_libraries(low_pass_filter_tests control_toolbox Eigen3::Eigen ${geometry_msgs_TARGETS})
 
   ament_add_gmock(pid_ros_parameters_tests test/pid_ros_parameters_tests.cpp)
   target_link_libraries(pid_ros_parameters_tests control_toolbox)
